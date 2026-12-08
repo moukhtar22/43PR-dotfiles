@@ -2218,13 +2218,13 @@ Component {
                 readonly property real midLeftC: (startEnd + centerBeg) / 2
                 readonly property real midRightC: (centerFin + endBeg) / 2
                 Rectangle {
-                    visible: root.joined && !root.shaped
+                    visible: root.joined && !root.shaped && root.hasMods
                     anchors.fill: parent; radius: root.barRadius; color: root.bgColor
                     border.width: root.borderPx; border.color: root.borderColor
                 }
                 Loader {
                     anchors.fill: parent
-                    active: root.strip && !root.stripSplit && cfg.stripCorner !== "square"
+                    active: root.hasMods && root.strip && !root.stripSplit && cfg.stripCorner !== "square"
                     visible: active
                     sourceComponent: ScreenFrame.Tab { geo: root.fg }
                 }
